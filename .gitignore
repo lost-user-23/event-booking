@@ -15,7 +15,4 @@ out
 # misc
 .DS_Store
 
-.next
-node_modules
-.env
-.env.local
+
