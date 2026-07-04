@@ -28,8 +28,8 @@ export async function POST(req: NextRequest) {
       quantity: 1,
     }],
     mode: "payment",
-    success_url: `${process.env.NEXT_PUBLIC_APP_URL}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/payment/cancel`,
+    success_url: `${process.env.NEXT_PUBLIC_APP_URL || process.env.AUTH_URL || 'http://localhost:3000'}/payments/success?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${process.env.NEXT_PUBLIC_APP_URL || process.env.AUTH_URL || 'http://localhost:3000'}/payments/cancel`,
   })
 
   return NextResponse.json({ url: session.url })

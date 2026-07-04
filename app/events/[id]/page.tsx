@@ -40,7 +40,7 @@ export default function EventDetailPage({ params }: { params: { id: string } }) 
 
         if (event.price > 0) {
             // Paid event - redirect to 
-            const res = await fetch("/api/payments/create-checkout", {
+            const res = await fetch("/api/payments/create-checkouts", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ eventId: event._id }),

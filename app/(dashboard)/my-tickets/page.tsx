@@ -19,10 +19,7 @@ export default function MyTicketsPage() {
 
     useEffect(() => {
         async function loadTickets() {
-            const res = await fetch("/api/tickets/my-tickets");
-            const data = await res.json();
-            setTickets(data.tickets || data);
-            setLoading(false);
+            const res = await fetch("/api/rsvp").then(r => r.json()).then(d => { setTickets(Array.isArray(d) ? d : d.tickets || []); setLoading(false) });
         }
         loadTickets();
     }, []);
